@@ -1,79 +1,70 @@
-# Auto Pull from GitHub
+# PullFromGithub
 
-Utilities for keeping local Git repositories in sync with their remotes from a shared base folder.
+## Purpose
 
-## Included Scripts
+PullFromGithub is a small pair of utilities to make pulling updates across multiple local Git repositories easier on Windows. The repository provides:
 
-- `auto_git_pull.py` — scans a folder for Git repos, fetches updates, and pulls only the ones that are behind.
-- `interactive_git_manager.py` — lets you browse repos, inspect status, and pull or open them individually.
+- `auto_git_pull.py` — scans a base folder for Git repositories, fetches remotes and pulls only those that are behind.
+- `interactive_git_manager.py` — a terminal-based interactive manager to browse folders, inspect repo status, and pull or open repositories individually.
 
-## Requirements
+## Quick prerequisites
 
-- Python 3.8+
-- Git available on your `PATH`
-- Windows (for File Explorer integration and `explorer` calls)
+- Python 3.8 or newer
+- Git available on the PATH (run `git --version` to verify)
+- This project is written for Windows and uses File Explorer integration; it expects a base folder by default at `OneDrive\Desktop\Public`.
 
 ## Usage
 
-Run the automated bulk updater:
+Run the automated updater:
 
 ```powershell
 python auto_git_pull.py
 ```
 
-Run the interactive repository manager:
+Run the interactive manager:
 
 ```powershell
 python interactive_git_manager.py
 ```
 
-## How It Works
+## What each script does
 
-### `auto_git_pull.py`
+- `auto_git_pull.py`
+- Scans the configured base folder recursively for Git repositories (skips hidden folders).
+- Runs `git fetch` for each repo, checks if the local branch is behind its upstream, and runs `git pull` only when needed.
+- Prints a concise summary of updated, up-to-date, skipped, and failed repositories. Default timeouts: fetch/pull operations use short timeouts (30s).
 
-- Walks the configured base folder recursively
-- Finds Git repositories and skips hidden/system folders
-- Runs `git fetch` for each repo
-- Checks whether the current branch is behind its upstream
-- Runs `git pull` only when needed
-- Prints a summary of updated, up-to-date, skipped, and failed repositories
-
-### `interactive_git_manager.py`
-
-- Lists folders from the configured base location
-- Shows which directories are Git repos
-- Displays current branch and repository status
-- Lets you pull, open, or navigate to a repo from the terminal
+- `interactive_git_manager.py`
+- Lets you navigate directories from the configured base folder, shows which folders are Git repos, current branch, and whether there are uncommitted changes.
+- For Git repos you can: pull from remote, open in File Explorer, or navigate into the folder.
 
 ## Configuration
 
-Both scripts read the base folder from `config.json` in this folder. The file currently looks like this:
+Both scripts default to a base folder constructed from the current user home: `Path.home() / 'OneDrive' / 'Desktop' / 'Public'`.
 
-```json
-{
-  "base_path": "C:\\Users\\your_name\\OneDrive\\Desktop\\dev_backup"
-}
+To change the folder, open the top of the script and edit the `public_folder` / base path in `main()` (replace with any absolute path or environment-aware path you prefer). Example change:
+
+```python
+# Replace this in each script's main()
+public_folder = Path(r"D:\Some\Other\Folder")
 ```
 
-If you want to use a different directory, edit `config.json` and replace the value with your own local path. If `config.json` is missing or `base_path` is empty, the scripts use the default `OneDrive\Desktop\Public` location. If the configured path does not exist or the config file is invalid, the script reports an error instead of silently using another folder. The bulk updater's optional `--path` argument takes precedence over the config value.
+## Notes & troubleshooting
 
-## Notes
+- If you see `Public folder not found`, create the `Public` folder at your Desktop or edit the script's base path as described above.
+- If a fetch or pull times out, the script reports that repository as failed — try running `git -C <repo> fetch` or `git -C <repo> pull` manually to see more details.
+- The interactive manager uses `explorer` to open folders; this is Windows-specific.
 
-- If the configured folder does not exist, the script will report that it could not find the base directory.
-- If a fetch or pull times out, the script marks that repo as failed and leaves the decision to you.
-- The interactive manager uses `explorer` to open directories, so it is designed for Windows.
+## Contributing & next steps
 
-## Troubleshooting
+- Improvements to consider: add command-line options for base folder, recursion depth, or parallel fetch/pull; add logging to a file.
+- If you'd like, I can: add a `--path` CLI option, create a `requirements.txt` (if we introduce dependencies), or add a simple unit test harness.
 
-- Check that Git is installed and available in your shell: `git --version`
-- Run a repo manually if needed:
+## Files of interest
 
-```powershell
-git -C "C:\path\to\repo" fetch
-git -C "C:\path\to\repo" pull
-```
+- `auto_git_pull.py` — automated fetch-first bulk updater
+- `interactive_git_manager.py` — terminal interactive manager
 
-## Files
+## License
 
-- `auto_git_pull.py` — automated repository sync
-- `interactive_git_manager.py` — interactive repo manager
+Use and modify freely. If you want an explicit open-source license, let me know which one and I will add it.
