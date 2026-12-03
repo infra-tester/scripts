@@ -6,6 +6,7 @@ A collection of personal utility scripts for development, automation, and system
 
 | Tool | Description |
 | :--- | :--- |
+| **[Android APK Tools](android-apk-tools/)** | Global, cross-platform CLI to open, rename, locate, and install the latest built Android APK. |
 | **[Auto Pull from GitHub](auto_pull_from_github/)** | Automatically fetch and pull updates for all Git repositories in a folder. |
 | **[Data Toolbox](data_toolbox/)** | Utilities for converting CSV to JSON and paginating large JSON files. |
 | **[Run ADB Headless](run_adb_headless/)** | Connect to Android devices via Wireless Debugging (Android 11+) without USB. |
