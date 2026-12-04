@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # adb_manager_v4.py
 # Simplified and Refactored ADB Device Manager
 

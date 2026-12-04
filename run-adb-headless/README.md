@@ -62,18 +62,50 @@ The script appends human-readable lines to **`adb_manager.log`** in the current 
 
 ---
 
-## Optional: PowerShell alias
+## Global terminal access (Run from anywhere)
 
-To run the manager from anywhere, add something like this to your PowerShell profile (`$PROFILE`):
+### macOS / Linux (`~/.zshrc` or `~/.bashrc`)
+
+On macOS, the default shell is **Zsh**. The equivalent of the Windows PowerShell `$PROFILE` is **`~/.zshrc`**.
+
+Add the following function to your `~/.zshrc` (or `~/.bashrc` if using Bash):
+
+```zsh
+# Android ADB Device Manager
+adbmenu() {
+    python3 "/path/to/run-adb-headless/adb_manager.py" "$@"
+}
+```
+
+Reload your shell configuration:
+```zsh
+source ~/.zshrc
+```
+
+Then simply run:
+```zsh
+adbmenu
+```
+
+---
+
+### Windows (PowerShell profile)
+
+To run the manager from anywhere in PowerShell, add this to your profile (`$PROFILE`):
 
 ```powershell
 function Invoke-AdbManager {
-    python "C:\path\to\run_adb_headless\adb_manager.py" @args
+    python "C:\path\to\run-adb-headless\adb_manager.py" @args
 }
 Set-Alias adbmenu Invoke-AdbManager
 ```
 
-Then run `adbmenu` (or use the function name you prefer).
+Reload your profile:
+```powershell
+. $PROFILE
+```
+
+Then run `adbmenu`.
 
 ---
 
